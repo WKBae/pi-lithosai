@@ -66,7 +66,7 @@ The extension registers models with `status: "available"` and the `chat` capabil
 | Catalog field | Pi setting |
 | --- | --- |
 | `modelId`, `displayName` | Model ID and display name |
-| `contextTokens`, `maxOutputTokens` | Context window and maximum output tokens |
+| `contextTokens`, `maxOutputTokens` | Context window and maximum output tokens (`contextTokens` when `maxOutputTokens` is null) |
 | `vision` in `capabilities` | Image input |
 | `reasoning` in `capabilities` | Reasoning support |
 | `mark` | Reasoning levels (see below) |

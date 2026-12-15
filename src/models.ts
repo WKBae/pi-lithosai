@@ -39,7 +39,7 @@ export function parseModelsFile(value: unknown): LithosAIModel[] {
       (item.mark !== undefined && (typeof item.mark !== "string" || !item.mark.trim())) ||
       typeof item.displayName !== "string" || !item.displayName.trim() ||
       !Array.isArray(item.capabilities) || !item.capabilities.every((value) => typeof value === "string") ||
-      !isTokenLimit(item.contextTokens) || !isTokenLimit(item.maxOutputTokens) ||
+      !isTokenLimit(item.contextTokens) || (item.maxOutputTokens !== null && !isTokenLimit(item.maxOutputTokens)) ||
       !isPrice(item.inputMicros) || !isPrice(item.outputMicros) || !isPrice(item.cachedInputMicros) ||
       typeof item.status !== "string"
     ) {
@@ -50,7 +50,7 @@ export function parseModelsFile(value: unknown): LithosAIModel[] {
     models.push({
       modelId: item.modelId, displayName: item.displayName, capabilities: [...item.capabilities],
       ...(item.mark !== undefined ? { mark: item.mark } : {}),
-      contextTokens: item.contextTokens, maxOutputTokens: item.maxOutputTokens,
+      contextTokens: item.contextTokens, maxOutputTokens: item.maxOutputTokens ?? item.contextTokens,
       inputMicros: item.inputMicros, outputMicros: item.outputMicros,
       cachedInputMicros: item.cachedInputMicros, status: item.status,
     });

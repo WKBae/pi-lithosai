@@ -30,10 +30,15 @@ test("deduplicates model IDs and selects available chat models", () => {
   assert.deepEqual(parseModelsFile({ models: [] }), []);
 });
 
+test("uses the context window when the maximum output is null", () => {
+  const [model] = parseModelsFile({ models: [{ ...catalogModel({ contextTokens: 65536 }), maxOutputTokens: null }] });
+  assert.equal(model?.maxOutputTokens, 65536);
+});
+
 test("rejects malformed catalogs, token limits, capabilities, and prices", () => {
   for (const invalid of [null, {}, { models: {} }, { models: [{}] },
     ...[{ modelId: " " }, { displayName: "" }, { capabilities: [1] },
-      { contextTokens: 0 }, { maxOutputTokens: 1.5 }, { inputMicros: -1 },
+      { contextTokens: 0 }, { maxOutputTokens: 1.5 }, { maxOutputTokens: undefined }, { inputMicros: -1 },
       { outputMicros: NaN }, { cachedInputMicros: null }, { status: null },
       { mark: null }, { mark: 1 }, { mark: " " },
     ].map((fields) => ({ models: [{ ...catalogModel(), ...fields }] })),
